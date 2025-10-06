@@ -1,0 +1,498 @@
+@font-face {
+  font-family: 'Metropolis';
+  src: url('../assets/fonts/Metropolis-Regular.woff2') format('woff2'),
+       url('../assets/fonts/Metropolis-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Metropolis';
+  src: url('../assets/fonts/Metropolis-Medium.woff2') format('woff2'),
+       url('../assets/fonts/Metropolis-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Metropolis';
+  src: url('../assets/fonts/Metropolis-Bold.woff2') format('woff2'),
+       url('../assets/fonts/Metropolis-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import "../node_modules/bootstrap/scss/functions";
+@import "../node_modules/bootstrap/scss/variables";
+@import "../node_modules/bootstrap/scss/mixins";
+
+
+$custom-colors: (
+  "neutral--600": #656565,
+  "neutral--800": #121212,
+  "accent--primary-1": #ff5634,
+  "secondary--color-2": #fff5f1,
+  "neutral--300": #ededed,
+  "general--shadow-01": #14142b0f,
+  "neutral--200": #fafafa,
+  "neutral--100": white,
+  "general--shadow-02": #10101014,
+  "general--shadow-04": #10101024,
+  "secondary--color-1": #e13f1f,
+  "neutral--700": #3f3f3f,
+  "neutral--500": #929292,
+  "neutral--400": #cacaca,
+  "system--green-400": #11845b,
+  "system--blue-400": #086cd9,
+  "system--blue-300": #1d88fe,
+  "system--blue-200": #8fc3ff,
+  "system--blue-100": #eaf4ff,
+  "system--green-300": #05c168,
+  "system--green-200": #7fdca4,
+  "system--green-100": #def2e6,
+  "system--red-400": #dc2b2b,
+  "system--300": #ff5a65,
+  "system--red-200": #ffbec2,
+  "system--red-100": #ffeff0,
+  "system--orange-400": #d5691b,
+  "system--orange-300": #ff9e2c,
+  "system--orange-200": #ffd19b,
+  "system--orange-100": #fff3e4,
+  "general--shadow-03": #14142b1a,
+  "general--shadow-05": #14142b29,
+  "general--shadow-06": #14142b3d,
+  "button-shadow--color-01": #ff55330f,
+  "button-shadow--color-2": #ff553314,
+  "button-shadow--color-3": #ff553314,
+  "button-shadow--white-01": #1010100a,
+  "button-shadow--white-02": #14142b0f,
+  "button-shadow--white-03": #14142b1a,
+);
+
+
+$custom-shadows: (
+  "1": 0 0 0 1px #0000001a 0 1px 3px #0000001a,
+  "2": 0 .6px .8px #1010650a 0 3px 6px #11115414,
+  "3": 0 0 0 2px #fff,
+  "4": 0 0 3px #3336,
+  "5": 0 0 3px 1px #3898ec,
+  "6": 0 1px 2px 0 map-get($custom-colors,"general--shadow-01"),
+  "7": 0 1px 4px 0 map-get($custom-colors,"general--shadow-02"),
+  "8": 0 1px 4px 0 map-get($custom-colors,"general--shadow-03"),
+  "9": 0 1px 6px 0 map-get($custom-colors,"general--shadow-01"),
+  "10": 0 2px 6px 0 map-get($custom-colors,"button-shadow--white-01"),
+  "11": 0 2px 6px 0 map-get($custom-colors,"general--shadow-01"),
+  "12": 0 2px 6px 0 map-get($custom-colors,"general--shadow-02"),
+  "13": 0 2px 7px 0 map-get($custom-colors,"general--shadow-01"),
+  "14": 0 2px 12px #14142b14,
+  "15": 0 2px 12px #10101014,
+  "16": 0 2px 12px 0 map-get($custom-colors,"general--shadow-02"),
+  "17": 0 3px 12px #1212120f,
+  "18": 0 4px 10px 0 map-get($custom-colors,"button-shadow--color-01"),
+  "19": 0 4px 10px 0 map-get($custom-colors,"button-shadow--white-01"),
+  "20": 0 4px 10px 0 map-get($custom-colors,"general--shadow-01"),
+  "21": 0 5px 25px #00000040,
+  "22": 0 6px 20px 0 map-get($custom-colors,"button-shadow--color-2"),
+  "23": 0 6px 20px 0 map-get($custom-colors,"button-shadow--white-02"),
+  "24": 0 6px 24px 0 map-get($custom-colors,"general--shadow-04"),
+  "25": 0 8px 28px #14142b1a,
+  "26": 0 8px 28px 0 map-get($custom-colors,"general--shadow-03"),
+  "27": 0 10px 28px 0 map-get($custom-colors,"button-shadow--color-3"),
+  "28": 0 10px 28px 0 map-get($custom-colors,"button-shadow--white-03"),
+  "29": 0 14px 42px 0 map-get($custom-colors,"general--shadow-04"),
+  "30": 0 14px 54px #00000059,
+  "31": 0 24px 65px 0 map-get($custom-colors,"general--shadow-05"),
+  "32": 0 32px 72px 0 map-get($custom-colors,"general--shadow-06"),
+  "33": 0 54px 104px #0003,
+  "34": 0 54px 104px #0009,
+  "35": 1px 0 14px 0 map-get($custom-colors,"general--shadow-01"),
+  "inset": inset 0 8px 20px 0 map-get($custom-colors,"general--shadow-01"),
+);
+
+
+$spacer: 8px;
+
+$spacers: (
+  0: 0,
+  1: $spacer * 0.5,  // 4px
+  1_5: 5px,
+  2: $spacer,        // 8px
+  2_5: 10px,
+  3: $spacer * 1.5,  // 12px
+  3_5: 13px,
+  4: $spacer * 2,    // 16px
+  5: $spacer * 3,    // 24px
+  5_5: 28px,
+  6: $spacer * 4,    // 32px
+  7: $spacer * 5,    // 40px
+  8: $spacer * 6,    // 48px
+  9: $spacer * 8,     // 64px
+  10: $spacer * 10,   // 80px
+  11: $spacer * 12,   // 96px
+  11_5: 100px,
+  12: $spacer * 16,   // 128px
+  13: $spacer * 20,   // 160px
+  14: $spacer * 24    // 192px
+);
+
+// Custom font sizes
+$font-size-utilities: (
+  12: 12px,
+  14: 14px,
+  15: 15px,
+  16: 16px,
+  17: 17px,
+  18: 18px,
+  20: 20px,
+  22: 22px,
+  24: 24px,
+  26: 26px,
+  28: 28px,
+  30: 30px,
+  32: 32px,
+  36: 36px,
+  38: 38px,
+  40: 40px,
+  43: 43px,
+  44: 44px,
+  52: 52px,
+  56: 56px,
+  62: 62px
+);
+
+// custom line-height utilities
+$line-height-utilities: (
+  "0": 0,
+  "1": 1,
+  "tight": 1.083,
+  "sm": 1.111,
+  "base": 1.6,
+  "lg": 1.125,
+  "xl": 1.2,
+  "161": 1.161,
+  "179": 1.179,
+  "182": 1.182,
+  "227": 1.227,
+  "243": 1.243,
+  "273": 1.273,
+  "333": 1.333,
+  "375": 1.375,
+  "4": 1.4,
+  "417": 1.417,
+  "429": 1.429,
+  "583": 1.583,
+  "667": 1.667,
+  "714": 1.714,
+  "loose": 1.8
+);
+
+// Custom border-radius utilities
+$border-radius-utilities: (
+  0: 0,
+  2: 2px,
+  3: 3px,
+  5: 5px,
+  6: 6px,
+  8: 8px,
+  9: 9px,
+  10: 10px,
+  12: 12px,
+  13: 13px,
+  14: 14px,
+  15: 15px,
+  16: 16px,
+  18: 18px,
+  20: 20px,
+  22: 22px,
+  24: 24px,
+  28: 28px,
+  32: 32px,
+  34: 34px,
+  40: 40px,
+  100: 100px,
+);
+
+$container-max-widths: (
+  sm: 540px,
+  md: 100%,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1270px
+);
+
+
+// custom pixel width
+$max-widths: (
+  100: 100px,
+  200: 200px,
+  213: 213px,
+  230: 230px,
+  255: 255px,
+  300: 300px,
+  350: 350px,
+  400: 400px,
+  480: 480px,
+  500: 500px,
+  600: 600px,
+  620: 620px,
+  680: 680px,
+  700: 700px,
+  800: 800px,
+  1000: 1000px,
+  1200: 1200px,
+  45: 45%,
+  55: 55%,
+  433: 433px,
+  450: 450px,
+  455: 455px,
+  502: 502px,
+  520: 520px,
+  530: 530px,
+  533: 533px,
+  590: 590px,
+  597: 597px,
+  663: 663px,
+);
+// custom pixel spacing
+$pixel-spacings: (
+  13: 13px,
+  15: 15px,
+  17: 17px,
+  18: 18px,
+  20: 20px,
+  22: 22px,
+  26: 26px,
+  30: 30px,
+  36: 36px,
+  38: 38px,
+  53: 53px,
+  55: 55px,
+  60: 60px,
+  62: 62px,
+  66: 66px,
+  68: 68px,
+  70: 70px,
+  80: 80px,
+  84: 84px,
+  98: 98px,
+  127: 127px,
+  100: 100px,
+  120: 120px,
+  138: 138px,
+  166: 166px,
+  200: 200px,
+);
+
+$container-padding-x: 3rem;
+
+$font-family-Metropolis: "Metropolis", sans-serif;
+$font-family-base: $font-family-Metropolis;
+$font-size-base: 18px;
+$line-height-base: 1.667em;
+
+// Nav link color overrides
+$navbar-light-color: map-get($custom-colors, "neutral--800");
+$navbar-light-hover-color:  map-get($custom-colors, "accent--primary-1");
+$navbar-light-active-color:  map-get($custom-colors, "accent--primary-1");
+$navbar-nav-link-padding-x: 13px;
+$navbar-nav-link-padding-y: 0px;
+
+// Btn overrides
+
+$btn-color: map-get($custom-colors, "accent--primary-1");
+$btn-link-hover-color: map-get($custom-colors, "accent--primary-1");
+$btn-border-radius: 12px;
+$btn-padding-y: 18px;
+$btn-padding-x: 24px;
+$btn-font-size: 16px;
+$btn-line-height: 1.125em;
+$btn-box-shadow: 0 2px 6px 0 map-get($custom-colors,"button-shadow--white-01");
+
+.btn-default {
+    border: 1px solid map-get($custom-colors, "neutral--300") !important;
+    box-shadow: 0 2px 6px 0 map-get($custom-colors, "button-shadow--white-01") !important;
+    transition: color .3s, background-color .3s, border-color .3s;
+
+    &:hover {
+      border-color: map-get($custom-colors, "secondary--color-1") !important;
+      background-color: map-get($custom-colors, "secondary--color-1") !important;
+      color: map-get($custom-colors, "neutral--100") !important;
+    }
+  }
+
+.nav-link:hover {
+    color: map-get($custom-colors, "accent--primary-1") !important;
+}
+
+.border-top {
+  border-top: 1px solid map-get($custom-colors, "neutral--400");
+}
+
+.border-bottom {
+  border-bottom: 1px solid map-get($custom-colors, "neutral--400");
+}
+
+.border-bottom-2 {
+  border-bottom: 1px solid map-get($custom-colors, "neutral--300");
+}
+
+.text-uppercase {
+  letter-spacing: 1px;
+}
+
+.img-1 {
+  bottom: 88px;
+  left: -18px;
+}
+
+.img-2 {
+  bottom: 46px;
+  right: -52px;
+}
+
+.stat {
+  color: map-get($custom-colors, "neutral--800") !important;
+  line-height: 1.179em !important;
+}
+
+$container-padding-x-breakpoints: (
+  xs: 16px,
+  sm: 24px,
+  md: 28px,
+  lg: 32px,
+  xl: 48px,
+) !default;
+
+.container {
+  @each $breakpoint, $value in $container-padding-x-breakpoints {
+    @if $breakpoint == xs {
+      padding-left: $value;
+      padding-right: $value;
+    } @else {
+      @include media-breakpoint-up($breakpoint) {
+        padding-left: $value;
+        padding-right: $value;
+      }
+    }
+  }
+}
+
+
+@mixin max-width-utilities($map) {
+  @each $key, $value in $map {
+    .mw-#{$key} {
+      max-width: #{$value} !important;
+    }
+  }
+    // Responsive classes (.mw-md-*, .mw-lg-*, etc.)
+  @each $breakpoint, $min-width in $grid-breakpoints {
+    @include media-breakpoint-up($breakpoint) {
+      @each $key, $value in $map {
+        .mw-#{$breakpoint}-#{$key} {
+          max-width: #{$value} !important;
+        }
+      }
+    }
+  }
+}
+
+@include max-width-utilities($max-widths);
+
+// Responsive spacing utilities mixin
+@mixin spacing-utilities($short, $values, $breakpoints: $grid-breakpoints) {
+
+  // 1) Generate base classes (no breakpoint)
+  @each $key, $value in $values {
+    @if $short == p {
+      .p-#{$key} { padding: $value !important; }
+      .pt-#{$key} { padding-top: $value !important; }
+      .pb-#{$key} { padding-bottom: $value !important; }
+      .ps-#{$key} { padding-left: $value !important; } // ltr/rtl note: optionally use pl/pr or s/e
+      .pe-#{$key} { padding-right: $value !important; }
+      .px-#{$key} { padding-left: $value !important; padding-right: $value !important; }
+      .py-#{$key} { padding-top: $value !important; padding-bottom: $value !important; }
+    } @else {
+      .m-#{$key} { margin: $value !important; }
+      .mt-#{$key} { margin-top: $value !important; }
+      .mb-#{$key} { margin-bottom: $value !important; }
+      .ms-#{$key} { margin-left: $value !important; }
+      .me-#{$key} { margin-right: $value !important; }
+      .mx-#{$key} { margin-left: $value !important; margin-right: $value !important; }
+      .my-#{$key} { margin-top: $value !important; margin-bottom: $value !important; }
+    }
+  }
+
+  // 2) Generate breakpoint classes grouped per breakpoint
+  @each $bp-name, $bp-width in $breakpoints {
+    @media (min-width: #{$bp-width}) {
+      @each $key, $value in $values {
+        @if $short == p {
+          .p-#{$bp-name}-#{$key} { padding: $value !important; }
+          .pt-#{$bp-name}-#{$key} { padding-top: $value !important; }
+          .pb-#{$bp-name}-#{$key} { padding-bottom: $value !important; }
+          .ps-#{$bp-name}-#{$key} { padding-left: $value !important; }
+          .pe-#{$bp-name}-#{$key} { padding-right: $value !important; }
+          .px-#{$bp-name}-#{$key} { padding-left: $value !important; padding-right: $value !important; }
+          .py-#{$bp-name}-#{$key} { padding-top: $value !important; padding-bottom: $value !important; }
+        } @else {
+          .m-#{$bp-name}-#{$key} { margin: $value !important; }
+          .mt-#{$bp-name}-#{$key} { margin-top: $value !important; }
+          .mb-#{$bp-name}-#{$key} { margin-bottom: $value !important; }
+          .ms-#{$bp-name}-#{$key} { margin-left: $value !important; }
+          .me-#{$bp-name}-#{$key} { margin-right: $value !important; }
+          .mx-#{$bp-name}-#{$key} { margin-left: $value !important; margin-right: $value !important; }
+          .my-#{$bp-name}-#{$key} { margin-top: $value !important; margin-bottom: $value !important; }
+        }
+      }
+    }
+  }
+}
+
+
+// Generate utilities for both margin and padding
+@include spacing-utilities(p, $pixel-spacings);
+@include spacing-utilities(m, $pixel-spacings);
+
+$theme-colors: map-merge($theme-colors, $custom-colors);
+
+@import "../node_modules/bootstrap/scss/maps";
+@import "../node_modules/bootstrap/scss/utilities";
+
+
+// Merge the maps
+$utilities: map-merge(
+  $utilities,
+  (
+    "color": (
+      property: color,
+      class: text,
+      values: $custom-colors
+    ),
+      "font-size": (
+      property: font-size,
+      class: fs,
+      responsive: true,
+      values: $font-size-utilities
+    ),
+    "border-radius": (
+      property: border-radius,
+      class: rounded,
+      values: $border-radius-utilities
+    ),
+     "line-height": (
+      property: line-height,
+      class: lh,
+      values: $line-height-utilities
+    ),
+      "shadow": (
+      property: box-shadow,
+      class: shadow,
+      values: $custom-shadows
+    )
+  )
+);
+
+@import "../node_modules/bootstrap/scss/bootstrap";

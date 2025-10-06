@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "gsap": "^3.13.0"
+  },
+  "scripts": {
+  "sass": "sass --watch scss/custom.scss css/custom.css"
+  }
+}
