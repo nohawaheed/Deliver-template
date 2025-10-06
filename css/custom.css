@@ -66,6 +66,10 @@
   line-height: 1.179em !important;
 }
 
+.header.hidden {
+  transform: translateY(-100%) !important;
+}
+
 .container {
   padding-left: 16px;
   padding-right: 16px;
